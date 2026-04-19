@@ -68,12 +68,13 @@ export default function AppointmentForm() {
   const totalHours = endHour - startHour;
 
   const calculateTimeFromX = (x: number, width: number) => {
-    const percentage = Math.max(0, Math.min(1, x / width));
+    const rawPercentage = Math.max(0, Math.min(1, x / width));
     const totalMinutes = totalHours * 60;
-    const minutes = Math.round((percentage * totalMinutes) / 30) * 30;
     
-    const h = Math.floor(minutes / 60) + startHour;
-    const m = minutes % 60;
+    // Still snap the minutes for the tooltip and selection logic
+    const snappedMinutes = Math.round((rawPercentage * totalMinutes) / 30) * 30;
+    const h = Math.floor(snappedMinutes / 60) + startHour;
+    const m = snappedMinutes % 60;
     
     const displayH = h % 12 || 12;
     const ampm = h < 12 ? "AM" : "PM";
@@ -81,7 +82,7 @@ export default function AppointmentForm() {
     
     return {
       timeString: `${displayH}:${displayM} ${ampm}`,
-      pos: (minutes / totalMinutes) * 100
+      pos: rawPercentage * 100 // Visual position is now raw and fluid
     };
   };
 
