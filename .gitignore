@@ -36,6 +36,13 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Large Assets
+3D Models/
+
+# AI Agents & Workflow
+AGENTS.md
+CLAUDE.md
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
