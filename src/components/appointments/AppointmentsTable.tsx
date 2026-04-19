@@ -11,13 +11,28 @@ export default function AppointmentsTable({ role }: { role: string }) {
   const supabase = createClient();
 
   useEffect(() => {
-    fetchAppointments();
-  }, [role]);
+    const claimAndFetch = async () => {
+      setLoading(true);
+      
+      // Auto-claim appointments: link any anonymous bookings with this email to the current user
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user && role === "client") {
+        await supabase
+          .from("appointments")
+          .update({ user_id: user.id })
+          .eq("patient_email", user.email)
+          .is("user_id", null);
+      }
+      
+      await fetchAppointments();
+    };
+    
+    claimAndFetch();
+  }, [role, supabase]);
 
   const fetchAppointments = async () => {
-    setLoading(true);
     setFetchError(null);
-    // Row Level Security (RLS) handles filtering. Admin/Staff get all, patients get their own.
+    // Row Level Security (RLS) handles filtering. Admin/Staff get all, patients get their own (by ID or Email).
     const { data, error } = await supabase
       .from("appointments")
       .select("*")

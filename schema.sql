@@ -83,7 +83,16 @@ USING (
 
 CREATE POLICY "Patients can view own appointments" 
 ON public.appointments FOR SELECT 
-USING (auth.uid() = user_id);
+USING (
+  auth.uid() = user_id 
+  OR 
+  patient_email = (auth.jwt() ->> 'email')
+);
+
+CREATE POLICY "Users can claim own appointments" 
+ON public.appointments FOR UPDATE
+USING (patient_email = (auth.jwt() ->> 'email'))
+WITH CHECK (patient_email = (auth.jwt() ->> 'email'));
 
 CREATE POLICY "Users can insert appointments anonymously" 
 ON public.appointments FOR INSERT 
