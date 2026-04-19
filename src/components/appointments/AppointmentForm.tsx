@@ -60,6 +60,56 @@ export default function AppointmentForm() {
     }
   };
 
+  const [hoverTime, setHoverTime] = useState<string | null>(null);
+  const [indicatorPos, setIndicatorPos] = useState(0);
+
+  const startHour = 7;
+  const endHour = 23;
+  const totalHours = endHour - startHour;
+
+  const calculateTimeFromX = (x: number, width: number) => {
+    const percentage = Math.max(0, Math.min(1, x / width));
+    const totalMinutes = totalHours * 60;
+    const minutes = Math.round((percentage * totalMinutes) / 30) * 30;
+    
+    const h = Math.floor(minutes / 60) + startHour;
+    const m = minutes % 60;
+    
+    const displayH = h % 12 || 12;
+    const ampm = h < 12 ? "AM" : "PM";
+    const displayM = m === 0 ? "00" : "30";
+    
+    return {
+      timeString: `${displayH}:${displayM} ${ampm}`,
+      pos: (minutes / totalMinutes) * 100
+    };
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const { timeString, pos } = calculateTimeFromX(x, rect.width);
+    setHoverTime(timeString);
+    setIndicatorPos(pos);
+  };
+
+  const handleTimelineClick = () => {
+    if (hoverTime) {
+      setFormData(prev => ({ ...prev, time: hoverTime }));
+    }
+  };
+
+  const getSelectionPos = () => {
+    if (!formData.time) return 0;
+    const [time, ampm] = formData.time.split(" ");
+    let [h, m] = time.split(":").map(Number);
+    if (ampm === "PM" && h !== 12) h += 12;
+    if (ampm === "AM" && h === 12) h = 0;
+    
+    const minutesSinceStart = (h - startHour) * 60 + m;
+    return (minutesSinceStart / (totalHours * 60)) * 100;
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData(prev => ({ ...prev, [e.target.id]: e.target.value }));
   };
@@ -113,26 +163,88 @@ export default function AppointmentForm() {
         <label htmlFor="phone">Phone Number</label>
         <input type="tel" id="phone" required placeholder="+1 234 567 890" value={formData.phone} onChange={handleChange} />
       </div>
-      <div className={styles.row}>
-        <div className={styles.formGroup}>
-          <label htmlFor="date">Preferred Date</label>
-          <input type="date" id="date" required value={formData.date} onChange={handleChange} />
-        </div>
-        <div className={styles.formGroup}>
-          <label htmlFor="time">Preferred Time</label>
-          <select id="time" required value={formData.time} onChange={handleChange}>
-            <option value="">Select Time</option>
-            <option value="morning">Morning (9am - 12pm)</option>
-            <option value="afternoon">Afternoon (1pm - 5pm)</option>
-            <option value="evening">Evening (5pm - 8pm)</option>
-          </select>
-        </div>
+      <div className={styles.formGroup}>
+        <label htmlFor="date">Preferred Date</label>
+        <input type="date" id="date" required value={formData.date} onChange={handleChange} />
       </div>
+
+      <div className={styles.formGroup} style={{ position: "relative" }}>
+        <label>Preferred Time</label>
+        
+        {/* Desktop Timeline */}
+        <div className={styles.timelineContainer}>
+          <div 
+            className={styles.timelineWrapper}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={() => setHoverTime(null)}
+            onClick={handleTimelineClick}
+          >
+            <div className={styles.timelineAxis}>
+              {/* Ticks */}
+              {Array.from({ length: totalHours + 1 }).map((_, i) => (
+                <div 
+                  key={i} 
+                  className={`${styles.tick} ${(i % 4 === 0 || i === totalHours) ? styles.tickMajor : ""}`}
+                  style={{ left: `${(i / totalHours) * 100}%` }}
+                >
+                  {(i % 4 === 0 || i === totalHours) && (
+                    <span className={styles.tickLabel}>
+                      {((i + startHour - 1) % 12 + 1)} {i + startHour < 12 ? "AM" : "PM"}
+                    </span>
+                  )}
+                </div>
+              ))}
+              
+              {/* Selection Highlight */}
+              <div 
+                className={styles.selectionLine} 
+                style={{ width: `${hoverTime ? indicatorPos : getSelectionPos()}%` }}
+              />
+              
+              {/* Hover/Selection Indicator */}
+              {(hoverTime || formData.time) && (
+                <div 
+                  className={styles.hoverIndicator}
+                  style={{ left: `${hoverTime ? indicatorPos : getSelectionPos()}%` }}
+                >
+                  <div className={styles.timeTooltip}>{hoverTime || formData.time}</div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Native Picker */}
+        <input 
+          type="time" 
+          id="time"
+          min="07:00"
+          max="23:00"
+          step="1800"
+          className={styles.nativeTimeInput}
+          value={formData.time ? (function() {
+            const [t, a] = formData.time.split(" ");
+            let [h, m] = t.split(":");
+            let hour = parseInt(h);
+            if (a === "PM" && hour !== 12) hour += 12;
+            if (a === "AM" && hour === 12) hour = 0;
+            return `${hour.toString().padStart(2, '0')}:${m}`;
+          })() : ""}
+          onChange={(e) => {
+            const [h, m] = e.target.value.split(":");
+            let hour = parseInt(h);
+            const ampm = hour >= 12 ? "PM" : "AM";
+            const displayH = hour % 12 || 12;
+            setFormData(prev => ({ ...prev, time: `${displayH}:${m} ${ampm}` }));
+          }}
+        />
+      </div>
+
       <div className={styles.formGroup}>
         <label htmlFor="reason">Reason for Visit</label>
         <textarea id="reason" rows={3} placeholder="Briefly describe your issue or need..." value={formData.reason} onChange={handleChange}></textarea>
       </div>
-      <button type="submit" className={`btn-primary ${styles.submitBtn}`} disabled={status === "submitting"}>
+      <button type="submit" className={`btn-primary ${styles.submitBtn}`} disabled={status === "submitting" || !formData.time}>
         {status === "submitting" ? "Requesting..." : "Submit Request"}
       </button>
     </form>

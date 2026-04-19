@@ -52,6 +52,113 @@
   font-size: 1.1rem;
 }
 
+.timelineContainer {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+}
+
+.timelineLabel {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.timelineWrapper {
+  position: relative;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+.timelineAxis {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background: var(--border); /* Using the defined border color for visibility */
+  border-radius: 2px;
+}
+
+.tick {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 8px;
+  background: rgba(var(--primary-rgb), 0.3);
+}
+
+.tickMajor {
+  height: 16px;
+  width: 2px;
+  background: var(--primary);
+}
+
+.tickLabel {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.hoverIndicator {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 24px;
+  background: var(--primary);
+  border-radius: 2px;
+  box-shadow: 0 0 15px rgba(var(--primary-rgb), 0.5);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.selectionLine {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  height: 4px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+.timeTooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, -10px);
+  padding: 4px 8px;
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.nativeTimeInput {
+  display: none;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .timelineContainer {
+    display: none;
+  }
+  .nativeTimeInput {
+    display: block;
+  }
+}
+
 @media (max-width: 600px) {
   .row {
     flex-direction: column;

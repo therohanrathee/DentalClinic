@@ -3,6 +3,7 @@
 :root {
   /* DARK MODE DEFAULTS (Premium Dark Theme) */
   --primary: #3B82F6;
+  --primary-rgb: 59, 130, 246;
   --primary-light: #60A5FA;
   --secondary: #2DD4BF;
   --background: #070B14; /* Deep rich navy/black */
@@ -20,6 +21,7 @@
 @media (prefers-color-scheme: light) {
   :root {
     --primary: #0F52BA;
+    --primary-rgb: 15, 82, 186;
     --primary-light: #4169E1;
     --secondary: #20B2AA;
     --background: #FFFFFF;

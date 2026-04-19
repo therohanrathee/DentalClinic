@@ -83,7 +83,7 @@ export default function AppointmentsTable({ role }: { role: string }) {
                 <div style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: "normal" }}>{apt.phone}</div>
               </td>
               <td>{apt.preferred_date}</td>
-              <td className={styles.capitalize}>{apt.preferred_time}</td>
+              <td>{apt.preferred_time}</td>
               <td>{apt.reason}</td>
               <td>
                 <span className={`${styles.badge} ${styles[apt.status]}`}>
