@@ -1,0 +1,91 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import styles from "./AppointmentsTable.module.css";
+import { createClient } from "@/utils/supabase/client";
+
+export default function AppointmentsTable({ role }: { role: string }) {
+  const [appointments, setAppointments] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState<string | null>(null);
+  const supabase = createClient();
+
+  useEffect(() => {
+    fetchAppointments();
+  }, [role]);
+
+  const fetchAppointments = async () => {
+    setLoading(true);
+    setFetchError(null);
+    // Row Level Security (RLS) handles filtering. Admin/Staff get all, patients get their own.
+    const { data, error } = await supabase
+      .from("appointments")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      setFetchError(error.message);
+    } else if (data) {
+      setAppointments(data);
+    }
+    setLoading(false);
+  };
+
+  const handleManage = async (id: string, currentStatus: string) => {
+    const nextStatus = currentStatus === "pending" ? "confirmed" : (currentStatus === "confirmed" ? "cancelled" : "pending");
+    const { error } = await supabase.from("appointments").update({ status: nextStatus }).eq("id", id);
+    if (!error) {
+      fetchAppointments();
+    } else {
+      alert("Error updating status: " + error.message);
+    }
+  };
+
+  if (loading) return <div style={{ padding: "2rem", textAlign: "center", color: "var(--text-muted)" }}>Loading records...</div>;
+
+  if (fetchError) return <div style={{ padding: "2rem", textAlign: "center", color: "#b91c1c", background: "#fee2e2", borderRadius: "var(--radius-md)" }}>Database Error: {fetchError}</div>;
+
+  if (appointments.length === 0) return <div style={{ padding: "2rem", textAlign: "center", color: "var(--text-muted)", background: "var(--surface)", borderRadius: "var(--radius-md)" }}>No appointments safely found in dashboard.</div>;
+
+  return (
+    <div className={styles.tableWrapper}>
+      <table className={styles.table}>
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Reason</th>
+            <th>Status</th>
+            {(role === "receptionist" || role === "admin" || role === "doctor") && <th>Actions</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {appointments.map((apt) => (
+            <tr key={apt.id}>
+              <td className={styles.fw500}>
+                {apt.patient_name}
+                <div style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: "normal" }}>{apt.phone}</div>
+              </td>
+              <td>{apt.preferred_date}</td>
+              <td className={styles.capitalize}>{apt.preferred_time}</td>
+              <td>{apt.reason}</td>
+              <td>
+                <span className={`${styles.badge} ${styles[apt.status]}`}>
+                  {apt.status}
+                </span>
+              </td>
+              {(role === "receptionist" || role === "admin" || role === "doctor") && (
+                <td>
+                  <button onClick={() => handleManage(apt.id, apt.status)} className={styles.actionBtn}>
+                    Toggle Status
+                  </button>
+                </td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
