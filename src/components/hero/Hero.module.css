@@ -54,7 +54,7 @@
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: radial-gradient(circle at center, var(--surface) 0%, transparent 70%);
+  background: radial-gradient(circle at center, var(--surface) 0%, rgba(18, 26, 47, 0.4) 50%, transparent 85%);
 }
 
 .loader {
@@ -75,15 +75,21 @@
 }
 
 @media (max-width: 992px) {
+  .heroSection {
+    padding: 1.5rem 0 3rem 0; /* Reduced top padding */
+    min-height: auto; /* Allow content to fit without forcing full screen */
+  }
+
   .heroContainer {
-    flex-direction: column-reverse; /* Put 3D model on top on mobile */
+    flex-direction: column-reverse;
     text-align: center;
-    padding-top: 1rem; /* Reduced from 2rem */
+    padding-top: 0; /* Removed top padding */
+    gap: 0; /* Tightened gap between model and text */
   }
   
   .heroContent {
     max-width: 100%;
-    padding-top: 1rem;
+    padding-top: 0.5rem; /* Tightened gap to model */
   }
   
   .actions {
@@ -92,11 +98,13 @@
   
   .heroCanvas {
     width: 100%;
-    height: 280px; /* Reduced from 350px to shift content up */
+    height: 240px; /* Further reduced height to shift everything up */
+    background: radial-gradient(circle at center, var(--surface) 0%, rgba(18, 26, 47, 0.5) 40%, transparent 75%);
   }
   
   .title {
-    font-size: 3rem;
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
   }
 }
 
