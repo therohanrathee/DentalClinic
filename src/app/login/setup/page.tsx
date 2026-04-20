@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 
-export default function PasswordSetup() {
+function PasswordSetupContent() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +31,7 @@ export default function PasswordSetup() {
     return () => {
       authListener?.subscription.unsubscribe();
     };
-  }, []);
+  }, [supabase.auth]);
 
   const handleSetup = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,5 +84,13 @@ export default function PasswordSetup() {
 
       </div>
     </div>
+  );
+}
+
+export default function PasswordSetup() {
+  return (
+    <Suspense fallback={<div className="container" style={{ minHeight: "60vh", display: "flex", alignItems: "center", justifyContent: "center" }}>Loading...</div>}>
+      <PasswordSetupContent />
+    </Suspense>
   );
 }
