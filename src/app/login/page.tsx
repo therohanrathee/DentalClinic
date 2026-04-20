@@ -42,7 +42,7 @@ function LoginContent() {
 
       // 2. User does not exist! Swiftly scaffold their mock account to trigger the email link redirect
       const dummyPassword = crypto.randomUUID() + "A1!";
-      const { error: signUpError } = await supabase.auth.signUp({
+      const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
         email,
         password: dummyPassword,
         options: {
@@ -51,6 +51,12 @@ function LoginContent() {
       });
 
       if (signUpError) throw new Error(signUpError.message);
+      
+      // If email confirmation is OFF, signUpData.session will exist immediately
+      if (signUpData.session) {
+        router.push(`/login/setup?email=${encodeURIComponent(email)}`);
+        return;
+      }
       
       setStep("check-inbox");
     } catch (err: any) {
