@@ -115,6 +115,40 @@ export default function AppointmentForm() {
     setFormData(prev => ({ ...prev, [e.target.id]: e.target.value }));
   };
 
+  const [timeFeedback, setTimeFeedback] = useState<string | null>(null);
+
+  const handleMobileTimeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value;
+    if (!val) return;
+    
+    const [hStr, m] = val.split(":");
+    let h = parseInt(hStr);
+    let finalH = h;
+    let finalM = m;
+    let feedback = null;
+
+    if (h < startHour) {
+      finalH = startHour;
+      finalM = "00";
+      feedback = "Earliest appointment is 7:00 AM";
+    } else if (h >= endHour) {
+      finalH = endHour;
+      finalM = "00";
+      feedback = "Latest appointment is 11:00 PM";
+    }
+
+    const ampm = finalH >= 12 ? "PM" : "AM";
+    const displayH = finalH % 12 || 12;
+    const timeString = `${displayH}:${finalM} ${ampm}`;
+    
+    setFormData(prev => ({ ...prev, time: timeString }));
+    
+    if (feedback) {
+      setTimeFeedback(feedback);
+      setTimeout(() => setTimeFeedback(null), 3000);
+    }
+  };
+
   if (status === "success") {
     return (
       <div className={`${styles.formCard} glass`} style={{ textAlign: "center", padding: "4rem 2rem" }}>
@@ -231,14 +265,27 @@ export default function AppointmentForm() {
             if (a === "AM" && hour === 12) hour = 0;
             return `${hour.toString().padStart(2, '0')}:${m}`;
           })() : ""}
-          onChange={(e) => {
-            const [h, m] = e.target.value.split(":");
-            let hour = parseInt(h);
-            const ampm = hour >= 12 ? "PM" : "AM";
-            const displayH = hour % 12 || 12;
-            setFormData(prev => ({ ...prev, time: `${displayH}:${m} ${ampm}` }));
-          }}
+          onChange={handleMobileTimeChange}
         />
+        {timeFeedback && (
+          <div style={{ 
+            position: "absolute", 
+            top: "100%", 
+            left: 0, 
+            right: 0, 
+            backgroundColor: "var(--primary)", 
+            color: "white", 
+            padding: "0.5rem", 
+            borderRadius: "var(--radius-sm)", 
+            fontSize: "0.8rem", 
+            marginTop: "0.5rem",
+            textAlign: "center",
+            zIndex: 20,
+            boxShadow: "0 4px 12px rgba(0,0,0,0.2)"
+          }}>
+            {timeFeedback}
+          </div>
+        )}
       </div>
 
       <div className={styles.formGroup}>

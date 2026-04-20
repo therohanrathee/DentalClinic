@@ -78,9 +78,13 @@ export default function Navbar() {
               <Link href={`/dashboard/${role || 'client'}`} className="btn-outline">Profile</Link>
             )
           ) : (
-            <Link href="/login" className="btn-outline">Login/SignUp</Link>
+            <Link href="/login" className="btn-outline">
+              Login<span className={styles.hideMobile}> / SignUp</span>
+            </Link>
           )}
-          <Link href="/#book" className="btn-primary">Book Appointment</Link>
+          <Link href="/#book" className="btn-primary">
+            Book <span className={styles.hideMobile}>Appointment</span>
+          </Link>
         </div>
       </div>
     </nav>

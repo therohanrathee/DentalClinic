@@ -7,8 +7,8 @@ export default function Home() {
     <>
       <Hero />
       
-      <section id="about" className="container" style={{ padding: "6rem 0" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "4rem", alignItems: "center" }}>
+      <section id="about" className="container section-padding">
+        <div className="responsive-grid">
           <div>
             <h2 style={{ fontSize: "2.5rem", color: "var(--primary)", marginBottom: "1.5rem" }}>Why Choose Us?</h2>
             <p style={{ color: "var(--text-muted)", lineHeight: 1.8, marginBottom: "2rem", fontSize: "1.1rem" }}>
@@ -25,7 +25,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div style={{ position: "relative", height: "500px", borderRadius: "var(--radius-lg)", overflow: "hidden", boxShadow: "0 20px 40px var(--shadow-color)" }}>
+          <div className="responsive-image-container">
             <Image 
               src="/images/clinic_interior.png" 
               alt="Clean modern dental clinic interior" 
@@ -36,9 +36,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section style={{ padding: "4rem 0", background: "var(--surface)" }}>
-        <div className="container" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "4rem", alignItems: "center" }}>
-          <div style={{ position: "relative", height: "400px", borderRadius: "var(--radius-lg)", overflow: "hidden", boxShadow: "0 20px 40px var(--shadow-color)" }}>
+      <section style={{ background: "var(--surface)" }} className="section-padding">
+        <div className="container responsive-grid">
+          <div className="responsive-image-container" style={{ height: "400px" }}>
             <Image 
               src="/images/dentist_patient.png" 
               alt="Friendly dentist with patient" 
@@ -55,7 +55,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="book" className="container" style={{ padding: "6rem 0 8rem 0" }}>
+      <section id="book" className="container section-padding" style={{ paddingBottom: "8rem" }}>
         <h2 style={{ fontSize: "2.5rem", textAlign: "center", color: "var(--primary)", marginBottom: "3rem" }}>Request an Appointment</h2>
         <div style={{ maxWidth: "600px", margin: "0 auto" }}>
           <AppointmentForm />

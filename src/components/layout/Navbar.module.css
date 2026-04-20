@@ -37,7 +37,32 @@
 }
 
 @media (max-width: 768px) {
+  .navbar {
+    padding: 0.75rem 0;
+  }
+
   .navLinks {
+    display: none;
+  }
+
+  .navActions {
+    gap: 0.5rem;
+  }
+
+  /* Compact button styling override for mobile */
+  .navActions :global(.btn-primary),
+  .navActions :global(.btn-outline) {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+.hideMobile {
+  display: inline;
+}
+
+@media (max-width: 768px) {
+  .hideMobile {
     display: none;
   }
 }
