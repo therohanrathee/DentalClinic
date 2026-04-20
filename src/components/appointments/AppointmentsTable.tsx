@@ -64,6 +64,7 @@ export default function AppointmentsTable({ role }: { role: string }) {
 
   return (
     <div className={styles.tableWrapper}>
+      {/* Desktop Table View */}
       <table className={styles.table}>
         <thead>
           <tr>
@@ -101,6 +102,44 @@ export default function AppointmentsTable({ role }: { role: string }) {
           ))}
         </tbody>
       </table>
+
+      {/* Mobile Card View */}
+      <div className={styles.mobileCards}>
+        {appointments.map((apt) => (
+          <div key={apt.id} className={`${styles.appointmentCard} glass`}>
+            <div className={styles.cardHeader}>
+              <div>
+                <div className={styles.fw500} style={{ fontSize: "1.1rem" }}>{apt.patient_name}</div>
+                <div style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>{apt.phone}</div>
+              </div>
+              <span className={`${styles.badge} ${styles[apt.status]}`}>
+                {apt.status}
+              </span>
+            </div>
+            
+            <div className={styles.cardInfo}>
+              <div className={styles.infoLine}>
+                <span className={styles.infoLabel}>Date:</span>
+                <span>{apt.preferred_date}</span>
+              </div>
+              <div className={styles.infoLine}>
+                <span className={styles.infoLabel}>Time:</span>
+                <span>{apt.preferred_time}</span>
+              </div>
+              <div className={styles.infoLine}>
+                <span className={styles.infoLabel}>Reason:</span>
+                <span>{apt.reason}</span>
+              </div>
+            </div>
+
+            {(role === "receptionist" || role === "admin" || role === "doctor") && (
+              <button onClick={() => handleManage(apt.id, apt.status)} className={styles.cardActionBtn}>
+                Update Appointment Status
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

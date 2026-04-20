@@ -5,6 +5,8 @@
   position: relative;
   overflow: hidden;
   padding: 4rem 0;
+  /* Cinematic Light Source centered behind the molar on desktop */
+  background: radial-gradient(circle at 75% 50%, rgba(var(--primary-rgb), 0.12) 0%, transparent 70%);
 }
 
 .heroContainer {
@@ -54,8 +56,7 @@
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  /* Multi-stop feathered gradient to ensure no sharp borders on desktop */
-  background: radial-gradient(circle at center, var(--surface) 0%, rgba(18, 26, 47, 0.5) 30%, rgba(18, 26, 47, 0.2) 60%, transparent 95%);
+  background: none; /* Removed localized background */
 }
 
 .loader {
@@ -77,11 +78,13 @@
 
 @media (max-width: 992px) {
   .heroSection {
-    padding: 2rem 0;
-    min-height: calc(100vh - 80px); /* Fill the frame to hide next section */
+    padding: 1rem 0;
+    min-height: calc(100vh - 80px);
     display: flex;
     flex-direction: column;
-    justify-content: center; /* Center content in the new full-screen frame */
+    justify-content: center;
+    /* Move light source to center-top behind the model on mobile */
+    background: radial-gradient(circle at 50% 25%, rgba(var(--primary-rgb), 0.15) 0%, transparent 60%);
   }
 
   .heroContainer {
@@ -93,7 +96,7 @@
   
   .heroContent {
     max-width: 100%;
-    padding-top: 1rem;
+    padding-top: 0.5rem;
   }
   
   .actions {
@@ -102,9 +105,9 @@
   
   .heroCanvas {
     width: 100%;
-    height: 320px; /* Scaled up for better mobile impact */
-    /* Mobile-specific feathered gradient */
-    background: radial-gradient(circle at center, var(--surface) 0%, rgba(18, 26, 47, 0.5) 20%, rgba(18, 26, 47, 0.2) 50%, transparent 90%);
+    height: 320px;
+    margin-bottom: -1rem;
+    background: none; /* Ensure no localized shadows on mobile */
   }
   
   .title {
