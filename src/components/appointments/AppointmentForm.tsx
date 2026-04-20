@@ -21,14 +21,25 @@ export default function AppointmentForm() {
   });
 
   useEffect(() => {
-    const checkUser = async () => {
+    const getInitialUser = async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
         setIsLoggedIn(true);
         setFormData(prev => ({ ...prev, email: user.email || "" }));
       }
     };
-    checkUser();
+    getInitialUser();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        setIsLoggedIn(true);
+        setFormData(prev => ({ ...prev, email: session.user.email || "" }));
+      } else {
+        setIsLoggedIn(false);
+      }
+    });
+
+    return () => subscription.unsubscribe();
   }, [supabase]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -181,111 +192,116 @@ export default function AppointmentForm() {
         <label htmlFor="name">Full Name</label>
         <input type="text" id="name" required placeholder="John Doe" value={formData.name} onChange={handleChange} />
       </div>
-      <div className={styles.formGroup}>
-        <label htmlFor="email">Email Address</label>
-        <input 
-          type="email" 
-          id="email" 
-          required 
-          placeholder="john@example.com" 
-          value={formData.email} 
-          onChange={handleChange} 
-          readOnly={isLoggedIn}
-          style={isLoggedIn ? { opacity: 0.7, cursor: "not-allowed" } : {}}
-        />
-      </div>
-      <div className={styles.formGroup}>
-        <label htmlFor="phone">Phone Number</label>
-        <input type="tel" id="phone" required placeholder="+1 234 567 890" value={formData.phone} onChange={handleChange} />
-      </div>
-      <div className={styles.formGroup}>
-        <label htmlFor="date">Preferred Date</label>
-        <input type="date" id="date" required value={formData.date} onChange={handleChange} />
+      <div className={styles.desktopRow}>
+        <div className={styles.formGroup}>
+          <label htmlFor="email">Email Address</label>
+          <input 
+            type="email" 
+            id="email" 
+            required 
+            placeholder="john@example.com" 
+            value={formData.email} 
+            onChange={handleChange} 
+            readOnly={isLoggedIn}
+            style={isLoggedIn ? { opacity: 0.7, cursor: "not-allowed" } : {}}
+          />
+        </div>
+        <div className={styles.formGroup}>
+          <label htmlFor="phone">Phone Number</label>
+          <input type="tel" id="phone" required placeholder="+1 234 567 890" value={formData.phone} onChange={handleChange} />
+        </div>
       </div>
 
-      <div className={styles.formGroup} style={{ position: "relative" }}>
-        <label>Preferred Time</label>
-        
-        {/* Desktop Timeline */}
-        <div className={styles.timelineContainer}>
-          <div 
-            className={styles.timelineWrapper}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={() => setHoverTime(null)}
-            onClick={handleTimelineClick}
-          >
-            <div className={styles.timelineAxis}>
-              {/* Ticks */}
-              {Array.from({ length: totalHours + 1 }).map((_, i) => (
-                <div 
-                  key={i} 
-                  className={`${styles.tick} ${(i % 4 === 0 || i === totalHours) ? styles.tickMajor : ""}`}
-                  style={{ left: `${(i / totalHours) * 100}%` }}
-                >
-                  {(i % 4 === 0 || i === totalHours) && (
-                    <span className={styles.tickLabel}>
-                      {((i + startHour - 1) % 12 + 1)} {i + startHour < 12 ? "AM" : "PM"}
-                    </span>
-                  )}
-                </div>
-              ))}
-              
-              {/* Selection Highlight */}
-              <div 
-                className={styles.selectionLine} 
-                style={{ width: `${hoverTime ? indicatorPos : getSelectionPos()}%` }}
-              />
-              
-              {/* Hover/Selection Indicator */}
-              {(hoverTime || formData.time) && (
-                <div 
-                  className={styles.hoverIndicator}
-                  style={{ left: `${hoverTime ? indicatorPos : getSelectionPos()}%` }}
-                >
-                  <div className={styles.timeTooltip}>{hoverTime || formData.time}</div>
-                </div>
-              )}
-            </div>
-          </div>
+      <div className={styles.mobileRow}>
+        <div className={styles.formGroup}>
+          <label htmlFor="date">Preferred Date</label>
+          <input type="date" id="date" required value={formData.date} onChange={handleChange} />
         </div>
 
-        {/* Mobile Native Picker */}
-        <input 
-          type="time" 
-          id="time"
-          min="07:00"
-          max="23:00"
-          step="1800"
-          className={styles.nativeTimeInput}
-          value={formData.time ? (function() {
-            const [t, a] = formData.time.split(" ");
-            let [h, m] = t.split(":");
-            let hour = parseInt(h);
-            if (a === "PM" && hour !== 12) hour += 12;
-            if (a === "AM" && hour === 12) hour = 0;
-            return `${hour.toString().padStart(2, '0')}:${m}`;
-          })() : ""}
-          onChange={handleMobileTimeChange}
-        />
-        {timeFeedback && (
-          <div style={{ 
-            position: "absolute", 
-            top: "100%", 
-            left: 0, 
-            right: 0, 
-            backgroundColor: "var(--primary)", 
-            color: "white", 
-            padding: "0.5rem", 
-            borderRadius: "var(--radius-sm)", 
-            fontSize: "0.8rem", 
-            marginTop: "0.5rem",
-            textAlign: "center",
-            zIndex: 20,
-            boxShadow: "0 4px 12px rgba(0,0,0,0.2)"
-          }}>
-            {timeFeedback}
+        <div className={styles.formGroup} style={{ position: "relative" }}>
+          <label>Preferred Time</label>
+          
+          {/* Desktop Timeline */}
+          <div className={styles.timelineContainer}>
+            <div 
+              className={styles.timelineWrapper}
+              onMouseMove={handleMouseMove}
+              onMouseLeave={() => setHoverTime(null)}
+              onClick={handleTimelineClick}
+            >
+              <div className={styles.timelineAxis}>
+                {/* Ticks */}
+                {Array.from({ length: totalHours + 1 }).map((_, i) => (
+                  <div 
+                    key={i} 
+                    className={`${styles.tick} ${(i % 4 === 0 || i === totalHours) ? styles.tickMajor : ""}`}
+                    style={{ left: `${(i / totalHours) * 100}%` }}
+                  >
+                    {(i % 4 === 0 || i === totalHours) && (
+                      <span className={styles.tickLabel}>
+                        {((i + startHour - 1) % 12 + 1)} {i + startHour < 12 ? "AM" : "PM"}
+                      </span>
+                    )}
+                  </div>
+                ))}
+                
+                {/* Selection Highlight */}
+                <div 
+                  className={styles.selectionLine} 
+                  style={{ width: `${hoverTime ? indicatorPos : getSelectionPos()}%` }}
+                />
+                
+                {/* Hover/Selection Indicator */}
+                {(hoverTime || formData.time) && (
+                  <div 
+                    className={styles.hoverIndicator}
+                    style={{ left: `${hoverTime ? indicatorPos : getSelectionPos()}%` }}
+                  >
+                    <div className={styles.timeTooltip}>{hoverTime || formData.time}</div>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
-        )}
+
+          {/* Mobile Native Picker */}
+          <input 
+            type="time" 
+            id="time"
+            min="07:00"
+            max="23:00"
+            step="1800"
+            className={styles.nativeTimeInput}
+            value={formData.time ? (function() {
+              const [t, a] = formData.time.split(" ");
+              let [h, m] = t.split(":");
+              let hour = parseInt(h);
+              if (a === "PM" && hour !== 12) hour += 12;
+              if (a === "AM" && hour === 12) hour = 0;
+              return `${hour.toString().padStart(2, '0')}:${m}`;
+            })() : ""}
+            onChange={handleMobileTimeChange}
+          />
+          {timeFeedback && (
+            <div style={{ 
+              position: "absolute", 
+              top: "100%", 
+              left: 0, 
+              right: 0, 
+              backgroundColor: "var(--primary)", 
+              color: "white", 
+              padding: "0.5rem", 
+              borderRadius: "var(--radius-sm)", 
+              fontSize: "0.8rem", 
+              marginTop: "0.5rem",
+              textAlign: "center",
+              zIndex: 20,
+              boxShadow: "0 4px 12px rgba(0,0,0,0.2)"
+            }}>
+              {timeFeedback}
+            </div>
+          )}
+        </div>
       </div>
 
       <div className={styles.formGroup}>
