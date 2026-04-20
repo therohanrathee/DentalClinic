@@ -190,7 +190,7 @@ export default function AppointmentForm() {
       )}
       <div className={styles.formGroup}>
         <label htmlFor="name">Full Name</label>
-        <input type="text" id="name" required placeholder="John Doe" value={formData.name} onChange={handleChange} />
+        <input type="text" id="name" required placeholder="Rohan Rathee" value={formData.name} onChange={handleChange} />
       </div>
       <div className={styles.desktopRow}>
         <div className={styles.formGroup}>
@@ -199,7 +199,7 @@ export default function AppointmentForm() {
             type="email" 
             id="email" 
             required 
-            placeholder="john@example.com" 
+            placeholder="yourname@example.com" 
             value={formData.email} 
             onChange={handleChange} 
             readOnly={isLoggedIn}
@@ -208,7 +208,7 @@ export default function AppointmentForm() {
         </div>
         <div className={styles.formGroup}>
           <label htmlFor="phone">Phone Number</label>
-          <input type="tel" id="phone" required placeholder="+1 234 567 890" value={formData.phone} onChange={handleChange} />
+          <input type="tel" id="phone" required placeholder="+91 92546 99990" value={formData.phone} onChange={handleChange} />
         </div>
       </div>
 

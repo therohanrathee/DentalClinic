@@ -22,7 +22,7 @@
 .formGroup input,
 .formGroup select,
 .formGroup textarea {
-  width: 100%; /* Ensure all inputs fill their container by default */
+  width: 100%;
   padding: 12px 16px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
@@ -32,6 +32,9 @@
   font-size: 1rem;
   transition: all 0.2s;
   box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 48px;
 }
 
 .formGroup input:focus,
@@ -156,34 +159,44 @@
 .nativeTimeInput {
   display: none;
   width: 100%;
-  width: -webkit-fill-available;
   max-width: 100%;
-  margin-top: 1rem;
   padding: 12px 16px;
   box-sizing: border-box;
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
-  min-height: 45px;
+  min-height: 48px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-main);
+  font-size: 0.95rem;
 }
 
 @media (max-width: 768px) {
   .desktopRow {
     flex-direction: column;
-    gap: 1.5rem; /* Maintain vertical rhythm on mobile stack */
+    gap: 1.5rem;
   }
   
   .mobileRow {
     flex-direction: row;
-    gap: 1rem;
-    align-items: flex-start;
+    gap: 0.75rem; /* Tighter gap for small screens */
+    align-items: flex-end;
+    width: 100%;
   }
   
   .mobileRow .formGroup {
-    flex: 1;
+    flex: 1 1 0px;
+    min-width: 0;
+  }
+
+  /* Prevent label clumping on narrow screens */
+  .mobileRow label {
+    font-size: 0.8rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 0.25rem !important;
   }
 
   .timelineContainer {
@@ -192,7 +205,7 @@
 
   .nativeTimeInput {
     display: block;
-    margin-top: 0.5rem;
+    margin-top: 0; 
   }
 }
 
