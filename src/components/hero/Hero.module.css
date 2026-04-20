@@ -54,7 +54,8 @@
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: radial-gradient(circle at center, var(--surface) 0%, rgba(18, 26, 47, 0.4) 50%, transparent 85%);
+  /* Multi-stop feathered gradient to ensure no sharp borders on desktop */
+  background: radial-gradient(circle at center, var(--surface) 0%, rgba(18, 26, 47, 0.5) 30%, rgba(18, 26, 47, 0.2) 60%, transparent 95%);
 }
 
 .loader {
@@ -76,20 +77,23 @@
 
 @media (max-width: 992px) {
   .heroSection {
-    padding: 1.5rem 0 3rem 0; /* Reduced top padding */
-    min-height: auto; /* Allow content to fit without forcing full screen */
+    padding: 2rem 0;
+    min-height: calc(100vh - 80px); /* Fill the frame to hide next section */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center content in the new full-screen frame */
   }
 
   .heroContainer {
     flex-direction: column-reverse;
     text-align: center;
-    padding-top: 0; /* Removed top padding */
-    gap: 0; /* Tightened gap between model and text */
+    padding-top: 0;
+    gap: 0;
   }
   
   .heroContent {
     max-width: 100%;
-    padding-top: 0.5rem; /* Tightened gap to model */
+    padding-top: 1rem;
   }
   
   .actions {
@@ -98,8 +102,9 @@
   
   .heroCanvas {
     width: 100%;
-    height: 240px; /* Further reduced height to shift everything up */
-    background: radial-gradient(circle at center, var(--surface) 0%, rgba(18, 26, 47, 0.5) 40%, transparent 75%);
+    height: 320px; /* Scaled up for better mobile impact */
+    /* Mobile-specific feathered gradient */
+    background: radial-gradient(circle at center, var(--surface) 0%, rgba(18, 26, 47, 0.5) 20%, rgba(18, 26, 47, 0.2) 50%, transparent 90%);
   }
   
   .title {
