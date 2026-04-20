@@ -112,11 +112,17 @@ button {
 .btn-outline {
   border: 2px solid var(--primary);
   color: var(--primary);
-  padding: calc(var(--btn-padding) - 2px);
+  padding: 10px 22px; /* Corrected from invalid calc() */
   border-radius: var(--radius-lg);
   font-weight: 600;
   transition: all 0.3s ease;
   white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .btn-outline {
+    padding: 8px 14px;
+  }
 }
 
 .btn-outline:hover {
