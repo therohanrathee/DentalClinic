@@ -23,7 +23,7 @@
 @media (max-width: 768px) {
   :root {
     --btn-padding: 10px 16px;
-    --section-spacing: 3rem;
+    --section-spacing: 5rem;
   }
 }
 
@@ -147,11 +147,12 @@ button {
 
 @media (max-width: 768px) {
   .responsive-grid {
-    gap: 2rem;
+    gap: 3rem; /* Increased gap between text and images */
   }
   
   .responsive-image-container {
-    height: 300px;
+    height: 350px;
     border-radius: var(--radius-md);
+    margin-bottom: 1.5rem; /* Ensure space when followed by text or another image */
   }
 }

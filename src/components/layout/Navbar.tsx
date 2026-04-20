@@ -82,9 +82,6 @@ export default function Navbar() {
               Login<span className={styles.hideMobile}> / SignUp</span>
             </Link>
           )}
-          <Link href="/#book" className="btn-primary">
-            Book <span className={styles.hideMobile}>Appointment</span>
-          </Link>
         </div>
       </div>
     </nav>

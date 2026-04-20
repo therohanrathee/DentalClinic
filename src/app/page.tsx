@@ -15,11 +15,11 @@ export default function Home() {
               At Sunrise Dental, we use state-of-the-art technology to bring you world-class aesthetic and orthodontic treatments for your smile. Led by Dr. Sunil, our clinic is designed to be a relaxing environment where your comfort is always our first priority.
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem" }}>
-              <div className="glass" style={{ padding: "1.5rem", borderRadius: "var(--radius-md)" }}>
+              <div className="glass" style={{ padding: "1.5rem", borderRadius: "var(--radius-md)", flex: 1, display: "flex", flexDirection: "column" }}>
                 <h3 style={{ marginBottom: "0.5rem", color: "var(--text-main)" }}>Expert Care</h3>
                 <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>Advanced implants and facial aesthetics.</p>
               </div>
-              <div className="glass" style={{ padding: "1.5rem", borderRadius: "var(--radius-md)" }}>
+              <div className="glass" style={{ padding: "1.5rem", borderRadius: "var(--radius-md)", flex: 1, display: "flex", flexDirection: "column" }}>
                 <h3 style={{ marginBottom: "0.5rem", color: "var(--text-main)" }}>Comfort First</h3>
                 <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>Pain-free experiences tailored for you.</p>
               </div>
@@ -55,7 +55,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="book" className="container section-padding" style={{ paddingBottom: "8rem" }}>
+      <section id="book" className="container section-padding" style={{ paddingBottom: "8rem", marginTop: "4rem" }}>
         <h2 style={{ fontSize: "2.5rem", textAlign: "center", color: "var(--primary)", marginBottom: "3rem" }}>Request an Appointment</h2>
         <div style={{ maxWidth: "600px", margin: "0 auto" }}>
           <AppointmentForm />

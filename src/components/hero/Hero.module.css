@@ -66,10 +66,19 @@
   color: var(--primary);
 }
 
+.portalBtn {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-width: 140px;
+}
+
 @media (max-width: 992px) {
   .heroContainer {
-    flex-direction: column;
+    flex-direction: column-reverse; /* Put 3D model on top on mobile */
     text-align: center;
+    padding-top: 2rem;
   }
   
   .heroContent {
@@ -82,7 +91,7 @@
   
   .heroCanvas {
     width: 100%;
-    height: 400px;
+    height: 350px;
   }
   
   .title {
@@ -96,5 +105,10 @@
   }
   .actions {
     gap: 0.75rem;
+  }
+  .portalBtn {
+    font-size: 0.85rem;
+    padding-left: 12px;
+    padding-right: 12px;
   }
 }

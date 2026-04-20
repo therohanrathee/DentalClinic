@@ -25,7 +25,7 @@ export default function Hero() {
           </p>
           <div className={styles.actions}>
             <Link href="#book" className="btn-primary">Book Now</Link>
-            <Link href="/login" className="btn-outline">Patient Portal</Link>
+            <Link href="/login" className={`btn-outline ${styles.portalBtn}`}>Patient Portal</Link>
           </div>
         </div>
         
