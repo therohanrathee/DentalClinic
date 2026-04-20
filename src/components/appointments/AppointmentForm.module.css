@@ -30,6 +30,7 @@
   font-family: inherit;
   font-size: 1rem;
   transition: all 0.2s;
+  box-sizing: border-box;
 }
 
 .formGroup input:focus,
@@ -148,13 +149,6 @@
   display: none;
   width: 100%;
   margin-top: 1rem;
-  padding: 12px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-main);
-  font-family: inherit;
-  font-size: 1rem;
   box-sizing: border-box;
 }
 

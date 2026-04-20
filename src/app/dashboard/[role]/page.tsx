@@ -8,14 +8,21 @@ export default async function Dashboard({ params }: { params: Promise<{ role: st
   const formattedRole = role.charAt(0).toUpperCase() + role.slice(1);
 
   return (
-    <div className="container" style={{ padding: "4rem 0" }}>
-      <header style={{ marginBottom: "3rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <div>
-          <h1 style={{ color: "var(--primary)", marginBottom: "0.5rem" }}>{formattedRole} Portal</h1>
+    <div className="container section-padding">
+      <header style={{ 
+        marginBottom: "3rem", 
+        display: "flex", 
+        justifyContent: "space-between", 
+        alignItems: "flex-start",
+        flexWrap: "wrap",
+        gap: "1.5rem"
+      }}>
+        <div style={{ flex: "1 1 300px" }}>
+          <h1 style={{ color: "var(--primary)", marginBottom: "0.5rem", fontSize: "1.75rem" }}>{formattedRole} Portal</h1>
           <p style={{ color: "var(--text-muted)" }}>Welcome to your personal dashboard.</p>
         </div>
         <div style={{ display: "flex", gap: "1rem" }}>
-          <div style={{ padding: "8px 16px", background: "var(--surface)", borderRadius: "var(--radius-sm)", border: "1px solid var(--border)", fontSize: "0.9rem" }}>
+          <div style={{ padding: "8px 16px", background: "var(--surface)", borderRadius: "var(--radius-sm)", border: "1px solid var(--border)", fontSize: "0.9rem", whiteSpace: "nowrap" }}>
             Status: <span style={{ color: "green", fontWeight: 600 }}>Active</span>
           </div>
         </div>

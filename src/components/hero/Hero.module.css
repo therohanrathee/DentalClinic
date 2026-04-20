@@ -78,11 +78,12 @@
   .heroContainer {
     flex-direction: column-reverse; /* Put 3D model on top on mobile */
     text-align: center;
-    padding-top: 2rem;
+    padding-top: 1rem; /* Reduced from 2rem */
   }
   
   .heroContent {
     max-width: 100%;
+    padding-top: 1rem;
   }
   
   .actions {
@@ -91,7 +92,7 @@
   
   .heroCanvas {
     width: 100%;
-    height: 350px;
+    height: 280px; /* Reduced from 350px to shift content up */
   }
   
   .title {
