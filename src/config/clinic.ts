@@ -1,7 +1,7 @@
 export const clinicConfig = {
-  name: "Gautam Dental Clinic and Implant Centre",
+  name: "Gautam Dental Clinic",
   doctor: "Dr. Gautam",
-  description: "Dental Clinic & Implant Centre in Gurgaon",
+  description: "Dental Clinic in Gurgaon",
   address: "583/7, New Railway Rd, near Dronacharya College, Manohar Nagar, Sector 8, Gurugram, Haryana 122001",
   hours: [
     { day: "Monday", time: "10 am–8 pm" },
