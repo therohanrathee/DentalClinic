@@ -1,17 +1,17 @@
 export const clinicConfig = {
-  name: "Sunrise Dental",
-  doctor: "Dr. SUNIL",
-  description: "Facial Aesthetic and orthodontic Centre & Implants Clinic",
-  address: "Flat no, A-2, Block H, Ashok Vihar, Ashok Vihar Phase II, Gurugram, Haryana 122001",
+  name: "Gautam Dental Clinic and Implant Centre",
+  doctor: "Dr. Gautam",
+  description: "Dental Clinic & Implant Centre in Gurgaon",
+  address: "583/7, New Railway Rd, near Dronacharya College, Manohar Nagar, Sector 8, Gurugram, Haryana 122001",
   hours: [
-    { day: "Monday", time: "7 am–11 pm" },
-    { day: "Tuesday", time: "7 am–11 pm" },
-    { day: "Wednesday", time: "7 am–11 pm" },
-    { day: "Thursday", time: "7 am–11 pm" },
-    { day: "Friday", time: "7 am–11 pm" },
-    { day: "Saturday", time: "7 am–11 pm" },
-    { day: "Sunday", time: "7 am–11 pm" },
+    { day: "Monday", time: "10 am–8 pm" },
+    { day: "Tuesday", time: "10 am–8 pm" },
+    { day: "Wednesday", time: "10 am–8 pm" },
+    { day: "Thursday", time: "10 am–8 pm" },
+    { day: "Friday", time: "10 am–8 pm" },
+    { day: "Saturday", time: "10 am–8 pm" },
+    { day: "Sunday", time: "10 am–8 pm" },
   ],
-  contact: ["9050500465", "9910320865"],
-  plusCode: "F2R8+3P Gurugram, Haryana"
+  contact: ["092110 49448"],
+  plusCode: ""
 };

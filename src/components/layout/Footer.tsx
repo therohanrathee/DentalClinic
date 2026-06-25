@@ -14,7 +14,7 @@ export default function Footer() {
           <h4>Contact & Info</h4>
           <p>{clinicConfig.address}</p>
           <p>Phone: {clinicConfig.contact.join(", ")}</p>
-          <p>Plus Code: {clinicConfig.plusCode}</p>
+          {clinicConfig.plusCode && <p>Plus Code: {clinicConfig.plusCode}</p>}
         </div>
         <div className={styles.col}>
           <h4>Hours</h4>
