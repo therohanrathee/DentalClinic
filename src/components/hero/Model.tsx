@@ -27,7 +27,7 @@ export function MolarModel({ targetSize = 6, ...props }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useFrame((state, delta) => {
+  useFrame(() => {
     if (group.current) {
       scrollData.current.velocity *= 0.9;
       
@@ -62,8 +62,8 @@ export function MolarModel({ targetSize = 6, ...props }) {
     const applyMaterial = (e: MediaQueryList | MediaQueryListEvent) => {
       const isLight = e.matches;
       
-      gltf.scene.traverse((child: any) => {
-        if (child.isMesh) {
+      gltf.scene.traverse((child) => {
+        if (child instanceof THREE.Mesh) {
           // Cache the original mathematically perfect material
           if (!child.userData.originalMaterial) {
             child.userData.originalMaterial = child.material;

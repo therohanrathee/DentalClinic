@@ -16,20 +16,21 @@ function PasswordSetupContent() {
 
   useEffect(() => {
     // Check if the user is organically authenticated via the email confirmation #hash
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    supabase.auth.getSession().then((res) => {
+      const session = res.data?.session;
       if (!session) {
         setError("Your session link is missing or expired. Please close this window and request a new one.");
       }
     });
 
-    const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event) => {
        if (event === 'SIGNED_IN' || event === 'PASSWORD_RECOVERY') {
          setError(null);
        }
     });
 
     return () => {
-      authListener?.subscription.unsubscribe();
+      subscription.unsubscribe();
     };
   }, [supabase.auth]);
 
@@ -39,7 +40,7 @@ function PasswordSetupContent() {
     setError(null);
     
     try {
-      const { data, error: updateError } = await supabase.auth.updateUser({
+      const { error: updateError } = await supabase.auth.updateUser({
         password: password
       });
 
@@ -47,8 +48,8 @@ function PasswordSetupContent() {
       
       // Setup successful, they are active and fully authorized now!
       router.push(`/dashboard/client`);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : String(err));
     } finally {
       setLoading(false);
     }

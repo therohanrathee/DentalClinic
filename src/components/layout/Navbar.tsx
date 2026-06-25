@@ -5,10 +5,11 @@ import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { clinicConfig } from "@/config/clinic";
 import { createClient } from "@/utils/supabase/client";
+import { User } from "@supabase/supabase-js";
 import styles from "./Navbar.module.css";
 
 export default function Navbar() {
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [role, setRole] = useState<string | null>(null);
   const router = useRouter();
   const pathname = usePathname();

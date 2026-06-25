@@ -59,8 +59,8 @@ function LoginContent() {
       }
       
       setStep("check-inbox");
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : String(err));
     } finally {
       setLoading(false);
     }
@@ -87,8 +87,8 @@ function LoginContent() {
         
       const targetRole = roleData?.role || "client";
       router.push(`/dashboard/${targetRole}`);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : String(err));
     } finally {
       setLoading(false);
     }
@@ -155,7 +155,7 @@ function LoginContent() {
               <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>✉️</div>
               <h2 style={{ marginBottom: "1rem", color: "var(--primary)" }}>Check Your Inbox</h2>
               <p style={{ color: "var(--text-muted)", fontSize: "0.95rem", lineHeight: 1.5, marginBottom: "2rem" }}>
-                We've sent a magic link to <strong>{email}</strong>. Click the link to confirm your account and set up your password.
+                We&apos;ve sent a magic link to <strong>{email}</strong>. Click the link to confirm your account and set up your password.
               </p>
               <button onClick={() => setStep("email")} className="btn-outline" style={{ width: "100%" }}>
                 Use a different email

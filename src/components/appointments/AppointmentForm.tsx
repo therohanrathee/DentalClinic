@@ -65,8 +65,8 @@ export default function AppointmentForm() {
       if (error) throw new Error(error.message);
       
       setStatus("success");
-    } catch (err: any) {
-      setErrorMessage(err.message);
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : String(err));
       setStatus("error");
     }
   };
@@ -114,7 +114,9 @@ export default function AppointmentForm() {
   const getSelectionPos = () => {
     if (!formData.time) return 0;
     const [time, ampm] = formData.time.split(" ");
-    let [h, m] = time.split(":").map(Number);
+    const parts = time.split(":").map(Number);
+    let h = parts[0];
+    const m = parts[1];
     if (ampm === "PM" && h !== 12) h += 12;
     if (ampm === "AM" && h === 12) h = 0;
     
@@ -133,7 +135,7 @@ export default function AppointmentForm() {
     if (!val) return;
     
     const [hStr, m] = val.split(":");
-    let h = parseInt(hStr);
+    const h = parseInt(hStr);
     let finalH = h;
     let finalM = m;
     let feedback = null;
@@ -274,7 +276,7 @@ export default function AppointmentForm() {
             className={styles.nativeTimeInput}
             value={formData.time ? (function() {
               const [t, a] = formData.time.split(" ");
-              let [h, m] = t.split(":");
+              const [h, m] = t.split(":");
               let hour = parseInt(h);
               if (a === "PM" && hour !== 12) hour += 12;
               if (a === "AM" && hour === 12) hour = 0;

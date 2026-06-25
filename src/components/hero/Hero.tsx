@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Environment, OrbitControls, ContactShadows } from "@react-three/drei";
+import { Environment, OrbitControls } from "@react-three/drei";
 import { MolarModel } from "./Model";
 import { clinicConfig } from "@/config/clinic";
 import styles from "./Hero.module.css";
@@ -11,7 +11,13 @@ import { useState, useEffect } from "react";
 export default function Hero() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
-    setMounted(true);
+    let active = true;
+    Promise.resolve().then(() => {
+      if (active) setMounted(true);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
   return (
     <section className={styles.heroSection}>

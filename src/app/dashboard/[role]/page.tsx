@@ -52,7 +52,7 @@ export default async function Dashboard({ params }: { params: Promise<{ role: st
             <h2 style={{ marginBottom: "1.5rem", fontSize: "1.5rem" }}>Clinic Overview</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "1.5rem" }}>
               <div className="glass" style={{ padding: "1.5rem", borderRadius: "var(--radius-md)", textAlign: "center" }}>
-                <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", textTransform: "uppercase" }}>Today's Revenue</p>
+                <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", textTransform: "uppercase" }}>Today&apos;s Revenue</p>
                 <p style={{ fontSize: "2rem", fontWeight: 700, color: "var(--primary)" }}>$1,240</p>
               </div>
               <div className="glass" style={{ padding: "1.5rem", borderRadius: "var(--radius-md)", textAlign: "center" }}>

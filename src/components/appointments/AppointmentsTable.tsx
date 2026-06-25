@@ -1,14 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import styles from "./AppointmentsTable.module.css";
 import { createClient } from "@/utils/supabase/client";
 
+interface Appointment {
+  id: string;
+  patient_name: string;
+  patient_email: string;
+  phone: string;
+  preferred_date: string;
+  preferred_time: string;
+  reason: string;
+  status: "pending" | "confirmed" | "cancelled";
+  user_id: string | null;
+  created_at: string;
+}
+
 export default function AppointmentsTable({ role }: { role: string }) {
-  const [appointments, setAppointments] = useState<any[]>([]);
+  const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState<string | null>(null);
   const supabase = createClient();
+
+  const fetchAppointments = useCallback(async () => {
+    setFetchError(null);
+    // Row Level Security (RLS) handles filtering. Admin/Staff get all, patients get their own (by ID or Email).
+    const { data, error } = await supabase
+      .from("appointments")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      setFetchError(error.message);
+    } else if (data) {
+      setAppointments(data as Appointment[]);
+    }
+    setLoading(false);
+  }, [supabase]);
 
   useEffect(() => {
     const claimAndFetch = async () => {
@@ -28,23 +57,8 @@ export default function AppointmentsTable({ role }: { role: string }) {
     };
     
     claimAndFetch();
-  }, [role, supabase]);
+  }, [role, supabase, fetchAppointments]);
 
-  const fetchAppointments = async () => {
-    setFetchError(null);
-    // Row Level Security (RLS) handles filtering. Admin/Staff get all, patients get their own (by ID or Email).
-    const { data, error } = await supabase
-      .from("appointments")
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      setFetchError(error.message);
-    } else if (data) {
-      setAppointments(data);
-    }
-    setLoading(false);
-  };
 
   const handleManage = async (id: string, currentStatus: string) => {
     const nextStatus = currentStatus === "pending" ? "confirmed" : (currentStatus === "confirmed" ? "cancelled" : "pending");
