@@ -1,17 +1,17 @@
 export const clinicConfig = {
-  name: "Sunrise Dental",
-  doctor: "Dr. SUNIL",
-  description: "Facial Aesthetic and orthodontic Centre & Implants Clinic",
-  address: "Flat no, A-2, Block H, Ashok Vihar, Ashok Vihar Phase II, Gurugram, Haryana 122001",
+  name: "Dr. Kalra's Dental and Health Centre",
+  doctor: "Dr. Kapil Kalra & Dr. Kanika Kalra",
+  description: "Modern Dental Care in Gurgaon",
+  address: "Plot no 3/5, Khandsa Rd, opposite Madhur Mobile, Shivaji Nagar, Sector 11, Gurugram, Haryana 122001",
   hours: [
-    { day: "Monday", time: "7 am–11 pm" },
-    { day: "Tuesday", time: "7 am–11 pm" },
-    { day: "Wednesday", time: "7 am–11 pm" },
-    { day: "Thursday", time: "7 am–11 pm" },
-    { day: "Friday", time: "7 am–11 pm" },
-    { day: "Saturday", time: "7 am–11 pm" },
-    { day: "Sunday", time: "7 am–11 pm" },
+    { day: "Monday", time: "9 am–8 pm (Lunch 2–3 pm)" },
+    { day: "Tuesday", time: "9 am–8 pm (Lunch 2–3 pm)" },
+    { day: "Wednesday", time: "9 am–8 pm (Lunch 2–3 pm)" },
+    { day: "Thursday", time: "9 am–8 pm (Lunch 2–3 pm)" },
+    { day: "Friday", time: "9 am–8 pm (Lunch 2–3 pm)" },
+    { day: "Saturday", time: "9 am–8 pm (Lunch 2–3 pm)" },
+    { day: "Sunday", time: "9 am–2 pm (Lunch 2–3 pm)" },
   ],
-  contact: ["9050500465", "9910320865"],
-  plusCode: "F2R8+3P Gurugram, Haryana"
+  contact: ["080763 52444"],
+  plusCode: ""
 };
