@@ -12,7 +12,7 @@ export default function Home() {
           <div>
             <h2 style={{ fontSize: "2.5rem", color: "var(--primary)", marginBottom: "1.5rem" }}>Why Choose Us?</h2>
             <p style={{ color: "var(--text-muted)", lineHeight: 1.8, marginBottom: "2rem", fontSize: "1.1rem" }}>
-              At Gautam Dental Clinic, we use state-of-the-art technology to bring you world-class aesthetic and implant treatments for your smile. Led by Dr. Gautam, our clinic is designed to be a relaxing environment where your comfort is always our first priority.
+              At Air Dental Clinic, we use state-of-the-art technology to bring you world-class aesthetic and implant treatments for your smile. Led by our expert doctors, our clinic is designed to be a relaxing environment where your comfort is always our first priority.
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem" }}>
               <div className="glass" style={{ padding: "1.5rem", borderRadius: "var(--radius-md)", flex: 1, display: "flex", flexDirection: "column" }}>
@@ -41,15 +41,15 @@ export default function Home() {
           <div className="responsive-image-container" style={{ height: "400px" }}>
             <Image 
               src="/images/dr_gautam.png" 
-              alt="Dr. Gautam, lead dentist at Gautam Dental Clinic" 
+              alt="Lead dentists at Air Dental Clinic" 
               fill
               style={{ objectFit: "cover" }}
             />
           </div>
           <div>
-            <h2 style={{ fontSize: "2.5rem", color: "var(--primary)", marginBottom: "1.5rem" }}>Meet Dr. Gautam</h2>
+            <h2 style={{ fontSize: "2.5rem", color: "var(--primary)", marginBottom: "1.5rem" }}>Meet Our Experts</h2>
             <p style={{ color: "var(--text-muted)", lineHeight: 1.8, marginBottom: "2rem", fontSize: "1.1rem" }}>
-              Dr. Gautam leads the team at Gautam Dental Clinic in Gurugram, Haryana. He is committed to providing painless and high-quality dental care tailored to your needs. Under one roof, we offer comprehensive services including Dental Implants, Dentures & Bridges, Oral Surgery, Teeth Whitening, Veneers & Crowns, Laser Dentistry, Root Canals, Mouth Guards, and Teeth Cleaning, Reshaping & Fillings.
+              Our expert team leads the Air Dental Clinic in Delhi. We are committed to providing painless and high-quality dental care tailored to your needs. Under one roof, we offer comprehensive services including Dental Implants, Dentures & Bridges, Oral Surgery, Teeth Whitening, Veneers & Crowns, Laser Dentistry, Root Canals, Mouth Guards, and Teeth Cleaning, Reshaping & Fillings.
             </p>
           </div>
         </div>

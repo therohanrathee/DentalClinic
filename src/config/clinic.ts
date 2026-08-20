@@ -1,8 +1,8 @@
 export const clinicConfig = {
-  name: "Gautam Dental Clinic",
-  doctor: "Dr. Gautam",
-  description: "Dental Clinic in Gurgaon",
-  address: "583/7, New Railway Rd, near Dronacharya College, Manohar Nagar, Sector 8, Gurugram, Haryana 122001",
+  name: "Air Dental Clinic",
+  doctor: "Our Experts",
+  description: "Dental Clinic in Delhi",
+  address: "E-90, West Patel Nagar 110008, Delhi, India",
   hours: [
     { day: "Monday", time: "10 am–8 pm" },
     { day: "Tuesday", time: "10 am–8 pm" },
@@ -12,6 +12,8 @@ export const clinicConfig = {
     { day: "Saturday", time: "10 am–8 pm" },
     { day: "Sunday", time: "10 am–8 pm" },
   ],
-  contact: ["092110 49448"],
+  contact: ["011-41785162"],
+  email: "airdentallab@gmail.com",
+  mapLink: "https://www.google.com/maps/search/?api=1&query=28.652066092342185,77.16391831852776",
   plusCode: ""
 };

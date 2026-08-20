@@ -12,8 +12,17 @@ export default function Footer() {
         </div>
         <div className={styles.col}>
           <h4>Contact & Info</h4>
-          <p>{clinicConfig.address}</p>
+          <p>
+            {clinicConfig.mapLink ? (
+              <a href={clinicConfig.mapLink} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>
+                {clinicConfig.address}
+              </a>
+            ) : (
+              clinicConfig.address
+            )}
+          </p>
           <p>Phone: {clinicConfig.contact.join(", ")}</p>
+          {clinicConfig.email && <p>Email: <a href={`mailto:${clinicConfig.email}`} style={{ color: "inherit", textDecoration: "underline" }}>{clinicConfig.email}</a></p>}
           {clinicConfig.plusCode && <p>Plus Code: {clinicConfig.plusCode}</p>}
         </div>
         <div className={styles.col}>
